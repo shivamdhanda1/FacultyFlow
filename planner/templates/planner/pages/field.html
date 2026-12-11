@@ -1,0 +1,6 @@
+<div class="pp-field">
+  <label for="{{ field.id_for_label }}">{% firstof label field.label %}</label>
+  {{ field }}
+  {% if field.help_text %}<div class="pp-field-help" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</div>{% endif %}
+  {% if field.errors %}{{ field.errors }}{% endif %}
+</div>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg"><defs>
+  <symbol id="brand" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9c5 0 9 1.5 13 5 4-3.5 8-5 13-5v14c-5 0-9 1.5-13 5-4-3.5-8-5-13-5z"/><path d="M16 14v14M7 5c3.5.2 6.5 1.6 9 3.7C18.5 6.6 21.5 5.2 25 5"/></g></symbol>
+  <symbol id="overview" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></g></symbol>
+  <symbol id="users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20v-1.5C2.5 15.2 5.3 13 9 13s6.5 2.2 6.5 5.5V20M16 4.9c2.3.2 3.5 1.7 3.5 3.3S18.4 11 17 11.4M17.5 13.6c2.5.7 4 2.8 4 5.2V20"/></g></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></g></symbol>
+  <symbol id="calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M7.5 3v4.5M16.5 3v4.5M4 10h16M8 14h2m4 0h2m-8 3.5h2"/></g></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M2.8 4.5c3.8-.5 6.8.2 9.2 2.2 2.5-2 5.5-2.7 9.2-2.2v14.2c-4-.6-6.9.1-9.2 2.1-2.3-2-5.2-2.7-9.2-2.1zM12 6.7v14"/></g></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.7"/><path d="M12 6.5v5.8l3.7 2.1"/></g></symbol>
+  <symbol id="chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 3.5v17h17M8 16v-4m5 4V8m5 8v-6"/></g></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="chevron" viewBox="0 0 24 24"><path d="m9.5 6.5 5 5.5-5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="help" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.8"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2.2-2.5 2.2-2.5 4.3m0 3v.2"/></g></symbol>
+  <symbol id="cap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5zM6 11v5c3.2 3.2 8.8 3.2 12 0v-5m4-2v7"/></g></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><path d="M19 9.5c0 5.1-7 11-7 11s-7-5.9-7-11a7 7 0 1 1 14 0Z"/><circle cx="12" cy="9" r="2.4"/></g></symbol>
+  <symbol id="building" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2.5 8 9.5-5 9.5 5zm1 12h17M6 11v6m4-6v6m4-6v6m4-6v6"/></g></symbol>
+</defs></svg>

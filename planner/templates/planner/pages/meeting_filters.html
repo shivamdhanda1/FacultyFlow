@@ -1,0 +1,8 @@
+<form class="pp-filters" method="get" role="search">
+  {% if agenda %}<input type="hidden" name="view" value="agenda">{% endif %}
+  <label class="pp-search"><span class="pp-sr">Search classes</span>{% include 'planner/pages/glyph.html' with icon='search' %}<input type="search" name="q" placeholder="Search classes, cohorts, rooms…" value="{{ query }}"></label>
+  <label><span class="pp-sr">Course department</span><select name="department"><option value="">All departments</option>{% for dep in departments %}<option{% if dep == department %} selected{% endif %}>{{ dep }}</option>{% endfor %}</select></label>
+  <label><span class="pp-sr">Faculty member</span><select name="faculty"><option value="">All faculty</option>{% for f in faculty_choices %}<option value="{{ f.pk }}"{% if selected_faculty == f.pk|stringformat:'s' %} selected{% endif %}>{{ f.name }}</option>{% endfor %}</select></label>
+  {% if active_page == 'allocations' %}<label><span class="pp-sr">Weekday</span><select name="day"><option value="">All days</option>{% for id,name in weekdays %}<option value="{{ id }}"{% if selected_day == id|stringformat:'s' %} selected{% endif %}>{{ name }}</option>{% endfor %}</select></label>{% elif selected_day %}<input type="hidden" name="day" value="{{ selected_day }}">{% endif %}
+  <button class="pp-btn" type="submit">Apply</button>{% if filtered %}<a class="pp-clear" href="{% url active_page %}{% if agenda %}?view=agenda{% endif %}">Clear</a>{% endif %}
+</form>

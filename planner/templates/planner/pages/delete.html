@@ -1,0 +1,6 @@
+{% extends 'planner/pages/shell.html' %}
+{% block planner_content %}
+<header class="pp-heading"><div><h1>Remove allocation</h1><p>Confirm the weekly session you want to remove from the timetable.</p></div></header>
+<section class="pp-card pp-confirm"><span class="pp-tag hue-{{ meeting.course.color }}">{{ meeting.course.code }}</span><h2>{{ meeting.course.title }}</h2>
+<dl><div><dt>Meeting</dt><dd>{{ meeting.get_weekday_display }}, {{ meeting.start_time|time:'H:i' }}–{{ meeting.end_time|time:'H:i' }}</dd></div><div><dt>Faculty</dt><dd>{{ meeting.faculty.name }}</dd></div><div><dt>Cohort</dt><dd>{{ meeting.group }}</dd></div><div><dt>Room</dt><dd>{{ meeting.room.name }}</dd></div></dl><form method="post" class="pp-actions">{% csrf_token %}<a class="pp-btn" href="{% url 'allocation_edit' meeting.pk %}">Cancel</a><button class="pp-btn pp-danger" type="submit">Remove allocation</button></form>
+</section>{% endblock %}

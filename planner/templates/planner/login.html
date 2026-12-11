@@ -1,0 +1,7 @@
+{% extends 'planner/auth_shell.html' %}
+{% block title %}Staff sign in{% endblock %}
+{% block heading %}Staff sign in{% endblock %}
+{% block introduction %}Sign in to manage the teaching schedule.{% endblock %}
+{% block hidden_fields %}<input type="hidden" name="next" value="{{ next }}">{% endblock %}
+{% block submit %}Sign in{% endblock %}
+{% block alternate %}Have an invitation code? <a href="{% url 'signup' %}">Sign up</a>{% endblock %}

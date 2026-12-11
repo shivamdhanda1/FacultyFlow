@@ -1,0 +1,28 @@
+{% extends 'planner/pages/shell.html' %}
+{% block planner_content %}
+<header class="pp-heading">
+  <div><h1>Invite a user</h1><p>Create a code for one new staff account. Codes expire after 24 hours.</p></div>
+</header>
+<div class="pp-resource-form">
+  {% if code %}
+    <section class="pp-card pp-form-section account-fields">
+      <h2>Share these privately</h2>
+      <div class="pp-field">
+        <label for="signup-url">Sign-up page</label>
+        {% url 'signup' as signup_path %}
+        <input id="signup-url" type="url" value="{{ request.scheme }}://{{ request.get_host }}{{ signup_path }}" readonly>
+      </div>
+      <div class="pp-field">
+        <label for="invitation-code">One-time invitation code</label>
+        <input id="invitation-code" type="text" value="{{ code }}" readonly autocomplete="off" spellcheck="false">
+        <div class="pp-field-help">Copy the code before leaving this page.</div>
+      </div>
+    </section>
+  {% endif %}
+  <form class="pp-form-footer" method="post">
+    {% csrf_token %}
+    <a class="pp-btn" href="{% url 'profile' %}">Back to profile</a>
+    <button class="pp-btn pp-primary" type="submit">Generate {% if code %}another {% endif %}code</button>
+  </form>
+</div>
+{% endblock %}

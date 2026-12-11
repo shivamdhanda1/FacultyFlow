@@ -1,0 +1,26 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} · FacultyFlow</title>
+  <link rel="icon" href="{% static 'planner/favicon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'planner/app.css' %}">
+  <link rel="stylesheet" href="{% static 'planner/pages.css' %}">
+</head>
+<body class="login-body">
+  <main class="login-card">
+    <div class="hero-kicker">FacultyFlow</div>
+    <h1>{% block heading %}{% endblock %}</h1>
+    <p>{% block introduction %}{% endblock %}</p>
+    <form class="planner-pages auth-form" method="post">
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="pp-alert" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+      {% for field in form %}{% include 'planner/pages/field.html' with field=field %}{% endfor %}
+      {% block hidden_fields %}{% endblock %}
+      <button class="primary-action" type="submit">{% block submit %}{% endblock %}</button>
+    </form>
+    <p class="auth-alternate">{% block alternate %}{% endblock %}</p>
+  </main>
+</body>
+</html>

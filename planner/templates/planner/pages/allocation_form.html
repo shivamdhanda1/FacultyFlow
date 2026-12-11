@@ -1,0 +1,25 @@
+{% extends 'planner/pages/shell.html' %}
+{% block planner_content %}
+<header class="pp-heading"><div><h1>{{ page_title }}</h1><p>{% if meeting %}Update the weekly teaching assignment for {{ meeting.course.code }}.{% else %}Bring a course, faculty member, and cohort together in one weekly session.{% endif %}</p></div></header>
+<form method="post" class="pp-form-layout">{% csrf_token %}
+<div class="pp-form-main">
+  {% if form.non_field_errors %}<div class="pp-alert" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+  <section class="pp-card pp-form-section"><h2>{% include 'planner/pages/glyph.html' with icon='book' %}Class details</h2><div class="pp-field-grid">
+    {% include 'planner/pages/field.html' with field=form.course %}
+    {% include 'planner/pages/field.html' with field=form.faculty label='Faculty member' %}
+    {% include 'planner/pages/field.html' with field=form.group label='Student cohort' %}
+    {% include 'planner/pages/field.html' with field=form.room %}
+  </div></section>
+  <section class="pp-card pp-form-section"><h2>{% include 'planner/pages/glyph.html' with icon='clock' %}Weekly meeting time</h2><div class="pp-field-grid pp-time-fields">
+    {% include 'planner/pages/field.html' with field=form.weekday label='Weekday' %}
+    {% include 'planner/pages/field.html' with field=form.start_time %}
+    {% include 'planner/pages/field.html' with field=form.end_time %}
+  </div>
+  <div class="pp-suggest"><button class="pp-btn pp-small" type="submit" name="action" value="suggest" formnovalidate>{% include 'planner/pages/glyph.html' with icon='wand' %}Find available time</button><span>Uses the selected class duration.</span></div>
+  {% if suggestion %}<p class="pp-notice" role="status">{{ suggestion }}</p>{% endif %}
+  </section>
+  <div class="pp-form-footer">{% if meeting %}<a class="pp-danger-link" href="{% url 'allocation_delete' meeting.pk %}">{% include 'planner/pages/glyph.html' with icon='trash' %}Remove allocation</a>{% endif %}<div class="pp-actions"><a class="pp-btn" href="{% url 'allocations' %}">Cancel</a><button class="pp-btn pp-primary" type="submit" name="action" value="save">Save allocation</button></div></div>
+</div>
+<aside class="pp-side-card"><div class="pp-side-icon">{% include 'planner/pages/glyph.html' with icon='grid' %}</div><h2>Scheduling rules</h2><p>Classes repeat each week, Monday through Friday, between 08:00 and 18:00.</p><p>A faculty member, room, and cohort must all be free for the full session.</p></aside>
+</form>
+{% endblock %}

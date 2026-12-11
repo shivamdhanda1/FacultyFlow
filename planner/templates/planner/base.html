@@ -1,0 +1,59 @@
+{% load static planning_dates %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103e35">
+  <meta name="description" content="Plan faculty teaching hours, allocate courses and rooms, and manage the weekly academic timetable with FacultyFlow.">
+  <title>{% block title %}{{ page_title }}{% endblock %} · FacultyFlow</title>
+  <link rel="icon" href="{% static 'planner/favicon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'planner/app.css' %}">
+  <noscript><style>@media(max-width:800px){.sidebar{position:static;width:100%;height:auto;transform:none;padding:16px}.sidebar nav{margin-top:12px}.sidebar .nav-caption,.sidebar .nav-divider,.side-bottom,.drawer-toggle{display:none}.sidebar nav{display:flex;flex-wrap:wrap}.sidebar .nav-link{font-size:.85rem;min-height:32px;padding:6px 8px}.sidebar .nav-link .icon{width:16px;height:16px}}</style></noscript>
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="{% url 'dashboard' %}" aria-label="FacultyFlow overview">
+        <span class="brand-mark">{% include 'planner/icon.html' with name='brand' %}</span>
+        <span class="brand-name">FacultyFlow</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <div class="nav-caption">Workspace</div>
+        {% include 'planner/navigation_link.html' with target='dashboard' glyph='overview' label='Overview' %}
+        {% include 'planner/navigation_link.html' with target='faculty' glyph='users' label='Faculty workload' %}
+        {% include 'planner/navigation_link.html' with target='allocations' glyph='layers' label='Allocations' %}
+        {% include 'planner/navigation_link.html' with target='timetable' glyph='calendar' label='Timetable' %}
+        <div class="nav-divider"></div>
+        {% include 'planner/navigation_link.html' with target='guide' glyph='help' label='Workspace guide' %}
+        {% if user.is_authenticated %}
+          {% include 'planner/navigation_link.html' with target='profile' glyph='users' label='Profile' %}
+        {% else %}
+          {% include 'planner/navigation_link.html' with target='login' glyph='users' label='Sign in' %}
+        {% endif %}
+      </nav>
+      <div class="side-bottom">
+        <span class="side-icon">{% include 'planner/icon.html' with name='cap' %}</span>
+        <span><small>Academic year</small><strong>{% academic_year %}</strong></span>
+      </div>
+      {% if user.is_authenticated %}<form class="logout-form" method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Sign out</button></form>{% endif %}
+    </aside>
+    <button class="drawer-shade" aria-label="Close navigation" tabindex="-1"></button>
+    <div class="main-shell">
+      <header class="topbar">
+        <button type="button" class="drawer-toggle" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">{% include 'planner/icon.html' with name='menu' %}</button>
+        <div class="breadcrumb"><span>Workspace</span>{% include 'planner/icon.html' with name='chevron' %}<strong>{{ page_title|default:"Overview" }}</strong></div>
+        <div class="top-date">{% include 'planner/icon.html' with name='calendar' %}<span>{% now "D, j M Y" %}</span></div>
+        {% if active_page == 'dashboard' %}<a class="primary-action" href="{% url 'allocation_add' %}">{% include 'planner/icon.html' with name='plus' %} New allocation</a>{% endif %}
+      </header>
+      <main id="main-content" tabindex="-1">
+        {% if messages %}<div class="notice-stack" aria-live="polite">{% for message in messages %}<div class="notice {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+  <script src="{% static 'planner/app.js' %}" defer></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

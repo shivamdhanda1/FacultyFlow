@@ -1,0 +1,57 @@
+{% extends 'planner/base.html' %}
+{% load static %}
+{% block content %}
+<section class="overview-hero" aria-labelledby="overview-title">
+  <div class="hero-art" aria-hidden="true"></div>
+  <div class="hero-copy">
+    <div class="hero-kicker"><span></span>Academic planning</div>
+    <h1 id="overview-title">Workspace overview</h1>
+    <p>Faculty workloads, course allocations, and your weekly timetable in one place.</p>
+  </div>
+</section>
+<div class="metric-grid">
+  {% for glyph, theme, label, value, unit, detail in metrics %}
+  <article class="metric-card {{ theme }}">
+    <div class="metric-heading"><span class="metric-icon">{% include 'planner/icon.html' with name=glyph %}</span><h2>{{ label }}</h2></div>
+    <div class="metric-value">{{ value }}<span>{{ unit }}</span></div>
+    <div class="metric-detail">{{ detail }}</div>
+  </article>
+  {% endfor %}
+</div>
+<div class="dashboard-panels">
+  <section class="panel schedule-panel" id="schedule" aria-labelledby="schedule-title">
+    <div class="panel-heading">
+      <div><div class="section-kicker"><span class="kicker-rule"></span>Timetable</div><h2 id="schedule-title">Teaching schedule</h2></div>
+      <span class="schedule-date">{{ selected_date|date:"j M" }}</span>
+    </div>
+    <nav class="day-switch" aria-label="Teaching day" data-api="{% url 'api_timetable' %}">{% for day in days %}
+      <a href="?day={{ day.number }}#schedule" data-day="{{ day.number }}" data-date="{{ day.date|date:'j M' }}" aria-label="{{ day.name }}, {{ day.date|date:'j F' }}" {% if selected_day == day.number %}aria-current="date"{% endif %}>{{ day.name|slice:":3" }}</a>
+    {% endfor %}</nav>
+    <div class="session-list">
+      {% for item in sessions|slice:":4" %}
+        <a class="session-row" href="{% url 'allocation_edit' item.pk %}" aria-label="Edit {{ item.course.title }}, {{ item.start_time|time:'H:i' }}, {{ item.group }}">
+          <span class="session-time"><strong>{{ item.start_time|time:"H:i" }}</strong><small>{{ item.end_time|time:"H:i" }}</small></span>
+          <span class="session-stripe color-{{ item.course.color }}"></span>
+          <span class="session-info"><strong>{{ item.course.title }}</strong><small>{{ item.faculty.name }} <span class="sep">·</span> {{ item.room.name }}</small></span>
+          <span class="code-chip">{{ item.course.code }}</span>
+        </a>
+      {% empty %}<div class="dash-empty"><b>The schedule is open.</b><span>Add a class meeting to plan this day.</span></div>{% endfor %}
+    </div>
+    <div class="panel-bottom"><span>{% if sessions|length > 4 %}Showing 4 of {% endif %}{{ sessions|length }} session{{ sessions|length|pluralize }}</span><a href="{% url 'timetable' %}">View timetable</a></div>
+  </section>
+  <section class="panel workload-panel" aria-labelledby="workload-title">
+    <div class="panel-heading">
+      <div><div class="section-kicker"><span class="kicker-rule"></span>Capacity</div><h2 id="workload-title">Department workload</h2></div>
+      <span class="chart-icon">{% include 'planner/icon.html' with name='chart' %}</span>
+    </div>
+    <p class="chart-intro">Share of weekly teaching capacity allocated</p>
+    <div class="dept-bars">
+    {% for dept in departments %}<div class="dept-bar">
+      <div class="dept-label"><span>{{ dept.name }}</span><strong>{{ dept.percent }}<small>%</small></strong></div>
+      <div class="bar-track" aria-hidden="true"><div class="bar-fill bar-{{ forloop.counter }}" style="width:{{ dept.bar_width }}%"></div></div>
+    </div>{% empty %}<div class="dash-empty"><b>No faculty workload yet.</b><span>Add a faculty member to set teaching capacity.</span></div>{% endfor %}
+    </div>
+    <div class="panel-bottom"><span>{% if department_count > 4 %}Top 4 of {% endif %}{{ department_count }} department{{ department_count|pluralize }}</span><a href="{% url 'faculty' %}">View faculty</a></div>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends 'planner/pages/shell.html' %}
+{% block planner_content %}
+<header class="pp-heading"><div><h1>{{ page_title }}</h1><p>{% if kind == 'faculty' %}Set the department and weekly teaching capacity for this faculty member.{% elif kind == 'course' %}Create a course that can be assigned to a weekly teaching session.{% else %}Register a teaching space for the timetable.{% endif %}</p></div></header>
+<form class="pp-resource-form" method="post">{% csrf_token %}
+<div class="pp-card pp-form-section"><h2>{% if kind == 'faculty' %}{% include 'planner/pages/glyph.html' with icon='users' %}Faculty details{% elif kind == 'course' %}{% include 'planner/pages/glyph.html' with icon='book' %}Course details{% else %}{% include 'planner/pages/glyph.html' with icon='room' %}Room details{% endif %}</h2>
+{% if form.non_field_errors %}<div class="pp-alert" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+<div class="pp-field-grid">{% for field in form %}{% include 'planner/pages/field.html' with field=field %}{% endfor %}</div></div>
+<div class="pp-form-footer"><div class="pp-actions"><a class="pp-btn" href="{% if back_url %}{{ back_url }}{% elif kind == 'faculty' %}{% url 'faculty' %}{% else %}{% url 'allocations' %}{% endif %}">Cancel</a><button class="pp-btn pp-primary" type="submit">Save {{ label }}</button></div></div></form>
+{% endblock %}

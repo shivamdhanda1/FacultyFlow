@@ -1,0 +1,22 @@
+{% extends 'planner/pages/shell.html' %}
+{% block planner_content %}
+<header class="pp-heading"><div><h1>Faculty directory</h1><p>Review weekly teaching hours and capacity across departments.</p></div><a class="pp-btn pp-primary" href="{% url 'faculty_add' %}">{% include 'planner/pages/glyph.html' with icon='plus' %}Add faculty</a></header>
+<form class="pp-filters pp-fac-filters" method="get" role="search">
+  <label class="pp-search"><span class="pp-sr">Search faculty</span>{% include 'planner/pages/glyph.html' with icon='search' %}<input type="search" name="q" placeholder="Search faculty by name" value="{{ query }}"></label>
+  <label><span class="pp-sr">Department</span><select name="department"><option value="">All departments</option>{% for dep in departments %}<option{% if dep == department %} selected{% endif %}>{{ dep }}</option>{% endfor %}</select></label>
+  <button class="pp-btn" type="submit">Apply</button>{% if query or department %}<a class="pp-clear" href="{% url 'faculty' %}">Clear</a>{% endif %}
+</form>
+<div class="pp-subhead"><h2>Faculty members</h2><span class="pp-count">{{ people|length }}</span></div>
+<div class="pp-fac-grid">
+{% for item in people %}
+  <article class="pp-card pp-person">
+    <div class="pp-person-head"><span class="pp-avatar hue-{% cycle 'teal' 'purple' 'amber' 'blue' 'rose' %}">{{ item.faculty.initials }}</span><span class="pp-status pp-{{ item.status_class }}">{{ item.status }}</span></div>
+    <h3>{{ item.faculty.name }}</h3><p class="pp-meta">{{ item.faculty.department }}</p>
+    <div class="pp-load"><div><span>Weekly teaching load</span><strong>{{ item.percent|floatformat:0 }}%</strong></div><div class="pp-progress pp-{{ item.status_class }}"><i style="width:{{ item.percent|floatformat:'0u' }}%"></i></div><p><strong>{{ item.hours|floatformat:'-2' }} h</strong> of {{ item.capacity|floatformat:'-2' }} h capacity</p></div>
+    <div class="pp-person-actions"><a class="pp-person-link" href="{% url 'timetable' %}?faculty={{ item.faculty.pk }}">{% include 'planner/pages/glyph.html' with icon='grid' %}View timetable</a><a class="pp-person-link" href="{% url 'faculty_edit' item.faculty.pk %}{% if filter_query %}?{{ filter_query }}{% endif %}" aria-label="Edit {{ item.faculty.name }}">{% include 'planner/pages/glyph.html' with icon='edit' %}Edit</a></div>
+  </article>
+{% empty %}
+  <div class="pp-card pp-empty">{% include 'planner/pages/glyph.html' with icon='users' %}<h3>No faculty members found</h3>{% if query or department %}<p>Try a different name or department.</p><a class="pp-btn" href="{% url 'faculty' %}">Clear filters</a>{% else %}<p>Add a faculty member to start assigning teaching hours.</p><a class="pp-btn" href="{% url 'faculty_add' %}">Add faculty</a>{% endif %}</div>
+{% endfor %}
+</div>
+{% endblock %}

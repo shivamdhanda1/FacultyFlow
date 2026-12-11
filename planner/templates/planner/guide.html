@@ -1,0 +1,29 @@
+{% extends 'planner/base.html' %}
+{% block content %}
+<header class="guide-head">
+  <h1>Workspace guide</h1>
+  <p>Use this workspace to plan a recurring teaching week, Monday through Friday.</p>
+</header>
+<div class="guide-grid">
+  <article class="guide-card">{% include 'planner/icon.html' with name='users' %}
+    <h2>Set teaching capacity</h2>
+    <p>Give each faculty member a department and a weekly teaching-hour limit. Their workload updates as you add meetings. A near-capacity flag appears at 85%, and an overload flag appears above their limit.</p>
+    <a href="{% url 'faculty' %}">Manage faculty workload</a>
+  </article>
+  <article class="guide-card">{% include 'planner/icon.html' with name='layers' %}
+    <h2>Allocate a class</h2>
+    <p>Choose the course, instructor, room, and student group for one weekly meeting. Set a day and start and end times between 08:00 and 18:00. Use the same group name across courses to check for overlaps.</p>
+    <a href="{% url 'allocation_add' %}">Create an allocation</a>
+  </article>
+  <article class="guide-card">{% include 'planner/icon.html' with name='clock' %}
+    <h2>Find a free slot</h2>
+    <p>Use the slot suggestion on the allocation form to find a time when the instructor, room, and student group are all available. Review the suggestion and save the meeting to reserve it.</p>
+    <a href="{% url 'allocations' %}">Review allocations</a>
+  </article>
+  <article class="guide-card">{% include 'planner/icon.html' with name='calendar' %}
+    <h2>Share the timetable</h2>
+    <p>Open the weekly timetable and filter to the teaching plan you need. Download a CSV copy to share the selected meetings with a department or open them in a spreadsheet.</p>
+    <a href="{% url 'timetable' %}">Open weekly timetable</a>
+  </article>
+</div>
+{% endblock %}
